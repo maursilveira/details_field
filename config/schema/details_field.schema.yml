@@ -1,0 +1,20 @@
+# Schema for the configuration files of the Details Field module.
+
+field.widget.settings.details_field:
+  type: mapping
+  label: 'Details widget settings'
+  mapping:
+    rows:
+      type: integer
+      label: 'Rows'
+    summary_rows:
+      type: integer
+      label: 'Number of summary rows'
+    placeholder:
+      type: text
+      label: 'Placeholder'
+    allowed_attributes:
+      type: sequence
+      sequence:
+        type: boolean
+        label: 'Allowed attributes'

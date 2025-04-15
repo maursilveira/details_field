@@ -1,0 +1,19 @@
+{
+  "name": "drupal/details_field",
+  "type": "drupal-module",
+  "description": "Provides a field type that allows easily creating and displaying details elements.",
+  "keywords": ["Drupal"],
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://www.drupal.org/project/details_field",
+  "authors": [
+    {
+      "name": "Mauricio Silveira (maursilveira)",
+      "homepage": "https://www.drupal.org/u/maursilveira",
+      "role": "Maintainer"
+    }
+  ],
+  "support": {
+    "issues": "https://www.drupal.org/project/issues/details_field",
+    "source": "https://git.drupalcode.org/project/details_field"
+  }
+}

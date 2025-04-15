@@ -1,0 +1,8 @@
+name: 'Details Field'
+type: module
+description: 'Provides a field type that allows easily creating and displaying details elements.'
+package : Fields
+core_version_requirement: ^10 || ^11
+dependencies:
+  - drupal:field
+  - drupal:text

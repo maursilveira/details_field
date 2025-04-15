@@ -1,0 +1,6 @@
+services:
+  plugin.manager.details_field:
+    class: Drupal\details_field\DetailsFieldManager
+    arguments:
+    - '@module_handler'
+    - '@cache.discovery'

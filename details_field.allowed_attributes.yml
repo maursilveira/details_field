@@ -1,0 +1,25 @@
+open:
+  title: Open
+  type: checkbox
+  description: Defines if the details element will be open by default.
+  specific_field: true
+name:
+  title: Name
+  type: textfield
+  description: Specifies a group name, enabling multiple details elements to be connected, with only one open at a time.
+  specific_field: true
+class:
+  title: Class
+  type: textfield
+  description: Adds a list of extra classes to the details element, separated by whitespace.
+  specific_field: false
+id:
+  title: ID
+  type: textfield
+  description: Defines the ID for the details element. This value will override the automatically generated ID.
+  specific_field: false
+aria-label:
+  title: ARIA Label
+  type: textfield
+  description: Defines the aria-label attribute for the details element.
+  specific_field: false
