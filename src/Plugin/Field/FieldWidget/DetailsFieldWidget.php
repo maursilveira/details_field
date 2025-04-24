@@ -141,19 +141,23 @@ class DetailsFieldWidget extends TextareaWithSummaryWidget {
    */
   public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state) {
     $element = parent::formElement($items, $delta, $element, $form, $form_state);
+    $summary_allowed_formats = $this->getFieldSetting('summary_allowed_formats');
 
     /** @var \Drupal\details_field\Plugin\Field\FieldType\DetailsFieldItem $item */
     $item = $items[$delta];
 
     $element['summary'] = [
-      '#type' => 'textarea',
-      '#rows' => $this->getSetting('summary_rows'),
-      '#default_value' => $item->get('summary')->getValue(),
       '#title' => $this->t('Summary'),
-      '#description' => $this->t('The text of the interactive heading for the details element.'),
-      '#weight' => -10,
-      '#required' => FALSE,
+      '#type' => 'text_format',
+      '#base_type' => 'textarea',
+      '#rows' => $this->getSetting('summary_rows'),
+      '#format' => $item->get('summary_format')->getValue(),
+      '#default_value' => $item->get('summary')->getValue(),
+      '#attributes' => ['class' => ['js-text-full', 'text-full']],
     ];
+    if ($summary_allowed_formats && !$this->isDefaultValueWidget($form_state)) {
+      $element['summary']['#allowed_formats'] = $summary_allowed_formats;
+    }
 
     $element['extra_settings'] = [
       '#type' => 'details',
@@ -201,6 +205,10 @@ class DetailsFieldWidget extends TextareaWithSummaryWidget {
    */
   public function massageFormValues(array $values, array $form, FormStateInterface $form_state) {
     foreach ($values as &$item) {
+      if (isset($item['summary'])) {
+        $item['summary_format'] = $item['summary']['format'] ?? NULL;
+        $item['summary'] = $item['summary']['value'] ?? NULL;
+      }
       if (isset($item['extra_settings'])) {
         foreach ($item['extra_settings'] as $key => $value) {
           $item[$key] = $value;

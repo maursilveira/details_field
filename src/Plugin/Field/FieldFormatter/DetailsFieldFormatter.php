@@ -68,7 +68,7 @@ class DetailsFieldFormatter extends TextDefaultFormatter {
         // Generate URL-friendly ID based on the details item summary.
         // Make text lowercase, remove all characters except alphanumeric,
         // trim text, and replace spaces with hyphens.
-        $attributes['id'] = str_replace(' ', '-', trim(preg_replace('/[^A-Za-z0-9 ]/', '', strtolower($item->summary))));
+        $attributes['id'] = str_replace(' ', '-', trim(preg_replace('/[^A-Za-z0-9 ]/', '', strtolower(strip_tags($item->summary)))));
       }
       if (!empty($name = $item->name)) {
         $attributes['name'] = $name;
@@ -79,7 +79,12 @@ class DetailsFieldFormatter extends TextDefaultFormatter {
 
       $elements[$delta] = [
         '#type' => 'details',
-        '#title' => $item->summary,
+        '#title' => [
+          '#type' => 'processed_text',
+          '#text' => $item->summary,
+          '#format' => $item->summary_format,
+          '#langcode' => $item->getLangcode(),
+        ],
         '#open' => (bool) $item->open,
         '#attributes' => $attributes,
       ];

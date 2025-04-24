@@ -31,7 +31,7 @@ class DetailsFieldSummaryFormatter extends FormatterBase {
       $elements[$delta] = [
         '#type' => 'processed_text',
         '#text' => $item->summary,
-        '#format' => $item->format,
+        '#format' => $item->summary_format,
         '#langcode' => $item->getLangcode(),
       ];
     }

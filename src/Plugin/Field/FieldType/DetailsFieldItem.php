@@ -35,8 +35,20 @@ class DetailsFieldItem extends TextWithSummaryItem {
   /**
    * {@inheritdoc}
    */
+  public static function defaultFieldSettings() {
+    return ['summary_allowed_formats' => []] + parent::defaultFieldSettings();
+  }
+
+  /**
+   * {@inheritdoc}
+   */
   public static function schema(FieldStorageDefinitionInterface $field_definition) {
     $schema = parent::schema($field_definition);
+    $schema['columns']['summary_format'] = [
+      'description' => 'The text format used for the details summary.',
+      'type' => 'varchar_ascii',
+      'length' => '255',
+    ];
     $schema['columns']['open'] = [
       'description' => 'Defines if the details element should be open by default.',
       'type' => 'int',
@@ -65,6 +77,9 @@ class DetailsFieldItem extends TextWithSummaryItem {
   public static function propertyDefinitions(FieldStorageDefinitionInterface $field_definition) {
     $properties = parent::propertyDefinitions($field_definition);
 
+    $properties['summary_format'] = DataDefinition::create('filter_format')
+      ->setLabel(t('Summary text format'))
+      ->setSetting('summary_allowed_formats', $field_definition->getSetting('summary_allowed_formats'));
     $properties['open'] = DataDefinition::create('integer')
       ->setLabel(new TranslatableMarkup('Open'));
     $properties['name'] = DataDefinition::create('string')
@@ -98,11 +113,21 @@ class DetailsFieldItem extends TextWithSummaryItem {
    */
   public function fieldSettingsForm(array $form, FormStateInterface $form_state) {
     $element = parent::fieldSettingsForm($form, $form_state);
+    $settings = $this->getSettings();
 
     // Disable summary related fields from the settings form since they should
     // always be enabled.
     $element['display_summary']['#access'] = FALSE;
     $element['required_summary']['#access'] = FALSE;
+
+    $element['summary_allowed_formats'] = [
+      '#type' => 'checkboxes',
+      '#title' => $this->t('Allowed text formats for Summary'),
+      '#options' => $this->get('format')->getPossibleOptions(),
+      '#default_value' => !empty($settings['summary_allowed_formats']) ? $settings['summary_allowed_formats'] : [],
+      '#description' => $this->t('Select the allowed text formats for the details Summary. If no formats are selected, all available text formats will be displayed to the user.'),
+      '#element_validate' => [[static::class, 'validateAllowedFormats']],
+    ];
 
     return $element;
   }
