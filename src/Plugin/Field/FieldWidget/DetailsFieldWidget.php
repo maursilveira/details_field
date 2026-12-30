@@ -213,6 +213,8 @@ class DetailsFieldWidget extends TextareaWithSummaryWidget {
         foreach ($item['extra_settings'] as $key => $value) {
           $item[$key] = $value;
         }
+        // Drop the wrapper so it does not get saved with the field values.
+        unset($item['extra_settings']);
       }
       // Serialize attribute values to save them into the database.
       if (isset($item['attributes'])) {

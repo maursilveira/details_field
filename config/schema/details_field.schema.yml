@@ -1,5 +1,75 @@
 # Schema for the configuration files of the Details Field module.
 
+# Several of the keys below are inherited from the "Text (formatted, long, with
+# summary)" plugins this module extends. They are defined here in full, instead
+# of extending the schema types of those plugins, because as of Drupal 11.5
+# those types are provided by the Text With Summary module, which is not
+# necessarily installed.
+field.field_settings.details_field:
+  type: mapping
+  label: 'Details element settings'
+  mapping:
+    display_summary:
+      type: boolean
+      label: 'Summary input'
+    required_summary:
+      type: boolean
+      label: 'Require summary'
+    allowed_formats:
+      type: sequence
+      label: 'Allowed text formats'
+      sequence:
+        type: string
+        label: 'Text format'
+    summary_allowed_formats:
+      type: sequence
+      label: 'Allowed summary text formats'
+      sequence:
+        type: string
+        label: 'Text format'
+
+field.value.details_field:
+  type: mapping
+  label: 'Default value'
+  mapping:
+    value:
+      type: text
+      label: 'Content'
+    summary:
+      type: string
+      label: 'Summary'
+    format:
+      type: string
+      label: 'Text format'
+    summary_format:
+      type: string
+      label: 'Summary text format'
+    open:
+      type: integer
+      label: 'Open'
+    name:
+      type: string
+      label: 'Name'
+    attributes:
+      type: sequence
+      label: 'Attributes'
+      sequence:
+        type: details_field.attribute.[%key]
+
+# Value of an extra attribute, keyed by attribute name. Attributes are plugins
+# defined in *.allowed_attributes.yml files, so a module adding an attribute
+# whose value is not a string must also provide details_field.attribute.NAME.
+details_field.attribute.*:
+  type: string
+  label: 'Attribute value'
+
+details_field.attribute.class:
+  type: sequence
+  label: 'Classes'
+  sequence:
+    type: string
+    label: 'Class'
+
 field.widget.settings.details_field:
   type: mapping
   label: 'Details widget settings'
@@ -13,8 +83,20 @@ field.widget.settings.details_field:
     placeholder:
       type: text
       label: 'Placeholder'
+    show_summary:
+      type: boolean
+      label: 'Always show summary'
     allowed_attributes:
       type: sequence
+      label: 'Allowed attributes'
       sequence:
         type: boolean
-        label: 'Allowed attributes'
+        label: 'Allowed attribute'
+
+field.formatter.settings.details_field:
+  type: mapping
+  label: 'Details element formatter settings'
+  mapping:
+    automatic_id:
+      type: boolean
+      label: 'Automatically generated ID'
